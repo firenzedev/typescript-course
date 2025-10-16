@@ -26,10 +26,36 @@ enum Status {
   Cancelled = "Cancelled",
 }
 
-// const order:Order = {
-//     id: 123,
-//     items: [],
-//     status: Status.Pending
-// }
+const order: Order = {
+  id: 123,
+  items: [{name: "pollo", price: 3, type: "Food"}, {name: "coca", price: 3, type: "Drink"}],
+  status: Status.Pending,
+};
 
-// console.log(order)
+function addOrder(order: Order) {
+  orders.push(order);
+}
+
+function serveOrder(id: OrderId) {
+  const order = orders.find((o) => o.id === id);
+  if (order) {
+    order.status = Status.Served;
+  }
+}
+
+function printOrders() {
+  const printed = orders
+    .map(
+      (order) =>
+        `Order ${order.id} (${order.status})\n\t${order.items
+          .map((item) => `${item.name} (${item.type}): ${item.price}$`)
+          .join("\n\t")}`
+    )
+    .join("\n\n");
+  console.log(`ORDERS: \n\n${printed}\n`);
+}
+
+addOrder(order);
+addOrder(order);
+
+printOrders();
