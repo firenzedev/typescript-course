@@ -7,8 +7,8 @@ export class OrderNotFound extends Error {
   }
 }
 
-export type Ok = { success: true; data: Order };
+export type Ok<T> = { success: true; data: T };
 
-export type Ko = { success: false; error: OrderNotFound };
+export type Ko<E> = { success: false; error: E };
 
-export type Result = Ok | Ko;
+export type Result<T, E = Error> = Ok<T> | Ko<Error>;

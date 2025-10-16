@@ -11,7 +11,7 @@ export class OrderManager {
     this.orders = orders;
   }
 
-  getOrder(orderId: OrderId): Result {
+  getOrder(orderId: OrderId): Result<Order, OrderNotFound> {
     const found = this.orders.find((order) => order.id === orderId);
     if (!found) {
       return {
@@ -25,7 +25,7 @@ export class OrderManager {
     };
   }
 
-  cancelOrder(orderId: OrderId): Result {
+  cancelOrder(orderId: OrderId): Result<Order, OrderNotFound> {
     const found = this.getOrder(orderId);
     if (found.success) {
       found.data.status = Status.Cancelled;
@@ -39,12 +39,20 @@ export class OrderManager {
     this.eventManager.emit(EventManager.orderCreated(order.id));
   }
 
-  serveOrder(id: OrderId) {
+  serveOrder(id: OrderId): Result<undefined, OrderNotFound> {
     const order = this.orders.find((o: Order) => o.id === id);
     if (order) {
       order.status = Status.Served;
       this.eventManager.emit(EventManager.orderServed(order.id));
+      return {
+        success: true,
+        data: undefined,
+      };
     }
+    return {
+      success: false,
+      error: new OrderNotFound(id),
+    };
   }
 
   printOrders() {
