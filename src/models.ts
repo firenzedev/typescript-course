@@ -3,7 +3,7 @@ type OrderStatus = "Pending" | "Served" | "Cancelled";
 
 type ItemType = "Food" | "Drink";
 
-interface Item {
+export interface Item {
   name: string;
   type: ItemType;
   price: number;
