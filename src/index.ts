@@ -1,9 +1,10 @@
-import { OrderNotFound } from "./errors/orderErrors.js";
 import { Status, type MenuItem, type Order } from "./models.js";
 import { OrderManager } from "./orderManager.js";
-import { applyDiscount } from "./utils.js";
+import { Storage } from "./storage.js";
 
-const orderManager = new OrderManager();
+const orders = Storage.readOrders();
+
+const orderManager = new OrderManager(orders);
 
 const table1Order: Order = {
   id: 123,

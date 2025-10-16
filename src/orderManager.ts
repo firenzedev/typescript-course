@@ -5,6 +5,12 @@ import { EventManager } from "./eventManager.js";
 import { OrderNotFound, type Result } from "./errors/orderErrors.js";
 
 export class OrderManager {
+  private orders: Order[] = [];
+
+  constructor(orders: Order[]) {
+    this.orders = orders;
+  }
+
   cancelOrder(orderId: OrderId): Result {
     const found = this.orders.find((order) => order.id === orderId);
     if (!found) {
@@ -19,7 +25,6 @@ export class OrderManager {
       data: found,
     };
   }
-  private orders: Order[] = [];
   private eventManager = new EventManager();
 
   addOrder(order: Order) {
