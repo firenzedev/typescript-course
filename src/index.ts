@@ -28,7 +28,10 @@ enum Status {
 
 const order: Order = {
   id: 123,
-  items: [{name: "pollo", price: 3, type: "Food"}, {name: "coca", price: 3, type: "Drink"}],
+  items: [
+    { name: "pollo", price: 3, type: "Food" },
+    { name: "coca", price: 3, type: "Drink" },
+  ],
   status: Status.Pending,
 };
 
@@ -55,7 +58,11 @@ function printOrders() {
   console.log(`ORDERS: \n\n${printed}\n`);
 }
 
-addOrder(order);
-addOrder(order);
+// addOrder(order);
+// addOrder(order);
 
-printOrders();
+// printOrders();
+
+type SpecialItem = Item & { specialInstructions?: string };
+
+type AnyItem = Item | SpecialItem;
