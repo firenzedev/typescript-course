@@ -1,7 +1,7 @@
 export type OrderId = number;
-type OrderStatus = "Pending" | "Served" | "Cancelled";
 
-type ItemType = "Food" | "Drink";
+const ITEM_TYPES = ['Food', 'Drink'] as const;
+type ItemType = typeof ITEM_TYPES[number];
 
 interface Item {
   name: string;
@@ -28,6 +28,9 @@ export interface Order {
   items: MenuItem[];
   status: Status;
 }
+
+const STATUS_FLOW = ['Pending', 'Preparing', 'Ready', 'Served'] as const;
+export type FlowStatus = typeof STATUS_FLOW[number];
 
 export enum Status {
   Pending = "Pending",
