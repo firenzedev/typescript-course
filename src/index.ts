@@ -13,8 +13,13 @@ const order: Order = {
 };
 
 orderManager.printOrders();
+
 orderManager.addOrder(order);
 orderManager.printOrders();
+
+orderManager.serveOrder(123)
+orderManager.printOrders();
+
 
 
 // type SpecialItem = Item & { specialInstructions?: string };
