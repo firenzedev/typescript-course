@@ -1,14 +1,16 @@
 import dateFormat from "dateformat";
 import { Status, type Order, type OrderId } from "./models.js";
 import { Printer } from "./Printer.js";
+import { EventManager } from "./eventManager.js";
 
 export class OrderManager {
   private orders: Order[] = [];
+  private eventManager = new EventManager();
 
   addOrder(order: Order) {
     this.orders.push(order);
     const now = dateFormat(new Date(), "yyyy-MM-dd HH:mm:ss");
-    console.log(`Order created at ${now}`);
+    this.eventManager.emit(EventManager.orderCreated(order.id));
   }
 
   serveOrder(id: OrderId) {
@@ -16,7 +18,7 @@ export class OrderManager {
     if (order) {
       order.status = Status.Served;
       const now = dateFormat(new Date(), "yyyy-MM-dd HH:mm:ss");
-      console.log(`Order served at ${now}`);
+      this.eventManager.emit(EventManager.orderServed(order.id));
     }
   }
 
@@ -26,6 +28,4 @@ export class OrderManager {
       .join("\n\n--------------\n");
     console.log(`ORDERS: \n\n${printed}\n`);
   }
-
- 
 }

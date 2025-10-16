@@ -2,6 +2,9 @@ import { Status, type MenuItem, type Order } from "./models.js";
 import { OrderManager } from "./orderManager.js";
 import { applyDiscount } from "./utils.js";
 
+
+
+
 const orderManager = new OrderManager();
 
 const table1Order: Order = {
@@ -34,6 +37,8 @@ orderManager.printOrders();
 const pasta: MenuItem = { name: "Pasta", price: 10, type: "Food" };
 const discount = applyDiscount(pasta, 0.1);
 console.log("discounted pasta", discount, "$");
+
+
 
 // type SpecialItem = Item & { specialInstructions?: string };
 

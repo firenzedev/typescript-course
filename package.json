@@ -12,9 +12,11 @@
   "license": "ISC",
   "devDependencies": {
     "@types/dateformat": "^5.0.3",
+    "@types/logger": "^0.0.5",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "dateformat": "^5.0.3"
+    "dateformat": "^5.0.3",
+    "logger": "^0.0.1"
   }
 }
