@@ -3,15 +3,28 @@ type OrderStatus = "Pending" | "Served" | "Cancelled";
 
 type ItemType = "Food" | "Drink";
 
-export interface Item {
+interface Item {
   name: string;
   type: ItemType;
   price: number;
 }
 
+
+interface FoodItem extends Item {
+  type: "Food";
+  calories?: number;
+}
+
+interface DrinkItem extends Item {
+  type: "Drink";
+  alcoholic?: boolean;
+}
+
+export type MenuItem = FoodItem | DrinkItem
+
 export interface Order {
   id: OrderId;
-  items: Item[];
+  items: MenuItem[];
   status: Status;
 }
 

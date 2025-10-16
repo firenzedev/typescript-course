@@ -1,5 +1,6 @@
 import dateFormat from "dateformat";
-import { Status, type Item, type Order, type OrderId } from "./models.js";
+import { Status, type Order, type OrderId } from "./models.js";
+import { Printer } from "./Printer.js";
 
 export class OrderManager {
   private orders: Order[] = [];
@@ -21,17 +22,10 @@ export class OrderManager {
 
   printOrders() {
     const printed = this.orders
-      .map(
-        (order) =>
-          `Order ${order.id} (${order.status})\n\t${order.items
-            .map((item) => `${item.name} (${item.type}): ${item.price}$`)
-            .join("\n\t")}\nTotal: ${this.calculateTotal(order)}$`
-      )
+      .map((order) => new Printer(order).print())
       .join("\n\n--------------\n");
     console.log(`ORDERS: \n\n${printed}\n`);
   }
 
-  private calculateTotal(order: Order) {
-    return order.items.reduce((sum, item) => sum + item.price, 0);
-  }
+ 
 }
