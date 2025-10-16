@@ -1,4 +1,4 @@
-import type { OrderId } from "../models.js";
+import type { Order, OrderId } from "../models.js";
 
 export class OrderNotFound extends Error {
   constructor(public orderId: OrderId) {
@@ -6,3 +6,7 @@ export class OrderNotFound extends Error {
     this.name = "OrderNotFoundError";
   }
 }
+
+export type Result =
+  | { success: true; data: Order }
+  | { success: false; error: OrderNotFound };

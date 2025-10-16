@@ -2,15 +2,22 @@ import dateFormat from "dateformat";
 import { Status, type Order, type OrderId } from "./models.js";
 import { Printer } from "./Printer.js";
 import { EventManager } from "./eventManager.js";
-import { OrderNotFound } from "./errors/orderErrors.js";
+import { OrderNotFound, type Result } from "./errors/orderErrors.js";
 
 export class OrderManager {
-  cancelOrder(orderId: OrderId) {
+  cancelOrder(orderId: OrderId): Result {
     const found = this.orders.find((order) => order.id === orderId);
     if (!found) {
-      throw new OrderNotFound(orderId);
+      return {
+        success: false,
+        error: new OrderNotFound(orderId),
+      };
     }
     found.status = Status.Cancelled;
+    return {
+      success: true,
+      data: found,
+    };
   }
   private orders: Order[] = [];
   private eventManager = new EventManager();

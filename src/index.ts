@@ -41,12 +41,10 @@ orderManager.printOrders();
 orderManager.cancelOrder(456);
 orderManager.printOrders();
 
-try {
-  orderManager.cancelOrder(4565);
-} catch (error) {
-  if (error instanceof OrderNotFound) {
-    console.log("WARNING: Error not found");
-  } else {
-    throw error;
-  }
+const result = orderManager.cancelOrder(4565);
+if (result.success) {
+  //do something
+} else {
+  //do something else
+  console.log(result.error);
 }
