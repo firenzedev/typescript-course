@@ -17,7 +17,7 @@ const table2Order: Order = {
   id: 456,
   items: [
     { name: "Carbonara", price: 12.5, type: "Food", calories: 950 },
-    { name: "Vino biano", price: 7, type: "Drink", alcoholic: true },
+    { name: "Vino biano", price: 7, type: "Drink", alcoholic: true, specialInstructions: "Service freddo" },
   ],
   status: Status.Pending,
 };

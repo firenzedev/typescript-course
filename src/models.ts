@@ -9,13 +9,14 @@ interface Item {
   price: number;
 }
 
+type SpecialItem = Item & { specialInstructions?: string };
 
-interface FoodItem extends Item {
+interface FoodItem extends SpecialItem {
   type: "Food";
   calories?: number;
 }
 
-interface DrinkItem extends Item {
+interface DrinkItem extends SpecialItem {
   type: "Drink";
   alcoholic?: boolean;
 }

@@ -23,15 +23,19 @@ Total: ${this.calculateTotal(order)}
   }
 
   private printDetails(item: MenuItem) {
+    let description: string;
     if (this.isFood(item)) {
-      return `Food: ${item.name}, Calories ${item.calories ?? "N/A"}            ${
-        item.price
-      }$`;
+      description = `Food: ${item.name}, Calories ${item.calories ?? "N/A"}`;
     } else {
-      return `Drink: ${item.name}, Alcoholic: ${
+      description = `Drink: ${item.name}, Alcoholic: ${
         item.alcoholic ? "Yes" : "No"
-      }             ${item.price}$`;
+      }`;
     }
+    const specialInstruction = this.hasSpecialInstructions(item)
+      ? `${item.specialInstructions}`
+      : "";
+
+    return `${description} ->  ${item.price}$ ${specialInstruction}`;
   }
 
   private isFood(item: MenuItem) {
@@ -40,5 +44,12 @@ Total: ${this.calculateTotal(order)}
 
   private calculateTotal(order: Order) {
     return order.items.reduce((sum, item) => sum + item.price, 0);
+  }
+
+  private hasSpecialInstructions(item: MenuItem) {
+    if ("specialInstructions" in item) {
+      return item.specialInstructions;
+    }
+    return null;
   }
 }
