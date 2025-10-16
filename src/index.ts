@@ -1,19 +1,21 @@
+import { Status, type Order } from "./models.js";
+import { OrderManager } from "./orderManager.js";
 
+const orderManager = new OrderManager();
 
-// const order: Order = {
-//   id: 123,
-//   items: [
-//     { name: "pollo", price: 3, type: "Food" },
-//     { name: "coca", price: 3, type: "Drink" },
-//   ],
-//   status: Status.Pending,
-// };
+const order: Order = {
+  id: 123,
+  items: [
+    { name: "pollo", price: 3, type: "Food" },
+    { name: "coca", price: 3, type: "Drink" },
+  ],
+  status: Status.Pending,
+};
 
+orderManager.printOrders();
+orderManager.addOrder(order);
+orderManager.printOrders();
 
-// addOrder(order);
-// addOrder(order);
-
-// printOrders();
 
 // type SpecialItem = Item & { specialInstructions?: string };
 
