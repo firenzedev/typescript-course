@@ -7,6 +7,8 @@ export class OrderNotFound extends Error {
   }
 }
 
-export type Result =
-  | { success: true; data: Order }
-  | { success: false; error: OrderNotFound };
+export type Ok = { success: true; data: Order };
+
+export type Ko = { success: false; error: OrderNotFound };
+
+export type Result = Ok | Ko;

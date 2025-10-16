@@ -11,7 +11,7 @@ export class OrderManager {
     this.orders = orders;
   }
 
-  cancelOrder(orderId: OrderId): Result {
+  getOrder(orderId: OrderId): Result {
     const found = this.orders.find((order) => order.id === orderId);
     if (!found) {
       return {
@@ -19,11 +19,18 @@ export class OrderManager {
         error: new OrderNotFound(orderId),
       };
     }
-    found.status = Status.Cancelled;
     return {
       success: true,
       data: found,
     };
+  }
+
+  cancelOrder(orderId: OrderId): Result {
+    const found = this.getOrder(orderId);
+    if (found.success) {
+      found.data.status = Status.Cancelled;
+    }
+    return found;
   }
   private eventManager = new EventManager();
 

@@ -11,7 +11,7 @@ interface Item {
 
 type SpecialItem = Item & { specialInstructions?: string };
 
-interface FoodItem extends SpecialItem {
+export interface FoodItem extends SpecialItem {
   type: "Food";
   calories?: number;
 }

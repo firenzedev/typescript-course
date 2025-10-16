@@ -1,4 +1,5 @@
-import { Status, type MenuItem, type Order } from "./models.js";
+import type { Ok } from "./errors/orderErrors.js";
+import { Status, type FoodItem, type MenuItem, type Order } from "./models.js";
 import { OrderManager } from "./orderManager.js";
 import { Storage } from "./storage.js";
 
@@ -47,5 +48,11 @@ if (result.success) {
   //do something
 } else {
   //do something else
-  console.log(result.error);
 }
+
+const order456 = orderManager.getOrder(456);
+const name = (order456 as Ok).data.items[0]!.name;
+const calories = (
+  (order456 as Ok).data.items[0]! as FoodItem
+).calories!.toFixed(2);
+console.log(`${name} has ${calories} cal`);
