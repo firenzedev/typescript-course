@@ -3,6 +3,9 @@ import { Status, type Order, type OrderId } from "./models.js";
 import { Printer } from "./Printer.js";
 import { EventManager } from "./eventManager.js";
 import { OrderNotFound, type Result } from "./errors/orderErrors.js";
+import { createOrderId } from "./utils.js";
+
+export type CreateOrderData = Omit<Order, "id" | "status">;
 
 export class OrderManager {
   private orders: Order[] = [];
@@ -34,9 +37,15 @@ export class OrderManager {
   }
   private eventManager = new EventManager();
 
-  addOrder(order: Order) {
-    this.orders.push(order);
-    this.eventManager.emit("orderCreated", order);
+  addOrder(order: CreateOrderData): Order {
+    const newOrder: Order = {
+      ...order,
+      id: createOrderId(Math.random()),
+      status: Status.Pending,
+    };
+    this.orders.push(newOrder);
+    this.eventManager.emit("orderCreated", newOrder);
+    return newOrder;
   }
 
   serveOrder(id: OrderId): Result<undefined, OrderNotFound> {
@@ -89,7 +98,7 @@ export class OrderManager {
   printOrder(orderId: OrderId) {
     const orderResult = this.getOrder(orderId);
     if (orderResult.success) {
-      const printed = new Printer(orderResult.data).print({brief: true});
+      const printed = new Printer(orderResult.data).print({ brief: true });
       console.log(printed);
     } else {
       console.log(`Order with ID ${orderId} not found.`);

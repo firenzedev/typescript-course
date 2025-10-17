@@ -2,7 +2,7 @@ import { create } from "domain";
 import type { Ok } from "./errors/orderErrors.js";
 import { Menu } from "./Menu.js";
 import { Status, type FoodItem, type MenuItem, type Order } from "./models.js";
-import { OrderManager } from "./orderManager.js";
+import { OrderManager, type CreateOrderData } from "./orderManager.js";
 import { Storage } from "./storage.js";
 import { createOrderId, createTableId } from "./utils.js";
 import { sendNotification } from "./notifications.js";
@@ -22,18 +22,15 @@ const orderManager = new OrderManager(orders);
 
 const id = 123;
 
-const table1Order: Order = {
-  id: createOrderId(id),
+const table1OrderData: CreateOrderData = {
   items: [
     { name: "pollo", price: 3, type: "Food" },
     { name: "coca", price: 3, type: "Drink" },
   ],
-  status: Status.Pending,
   tableId: createTableId(id)
 };
 
-const table2Order: Order = {
-  id: createOrderId(456),
+const table2OrderData: CreateOrderData = {
   tableId: createTableId(id),
   items: [
     { name: "Carbonara", price: 12.5, type: "Food", calories: 950 },
@@ -45,28 +42,27 @@ const table2Order: Order = {
       specialInstructions: "Service freddo",
     },
   ],
-  status: Status.Pending,
 };
 
 // orderManager.printOrders();
 
-orderManager.addOrder(table1Order);
+const order1 = orderManager.addOrder(table1OrderData);
 
 const kitchenNotification = sendNotification('kitchen', {
-  orderId: table1Order.id,
-  items: table1Order.items,
+  orderId: order1.id,
+  items: table1OrderData.items,
   priority: 'urgent'
 });
 // console.log(kitchenNotification);
 
-orderManager.addOrder(table2Order);
+orderManager.addOrder(table2OrderData);
 // orderManager.printOrders();
 
-orderManager.serveOrder(createOrderId(123));
+orderManager.serveOrder(order1.id);
 // orderManager.printOrders();
 
 // orderManager.cancelOrder(createOrderId(456));
-orderManager.printOrder(createOrderId(456));
+orderManager.printOrder(order1.id);
 
 // const result = orderManager.cancelOrder(createOrderId(4565));
 // if (result.success) {
