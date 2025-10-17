@@ -5,6 +5,7 @@ import { Status, type FoodItem, type MenuItem, type Order } from "./models.js";
 import { OrderManager } from "./orderManager.js";
 import { Storage } from "./storage.js";
 import { createOrderId, createTableId } from "./utils.js";
+import { sendNotification } from "./notifications.js";
 
 Menu.print();
 
@@ -49,6 +50,14 @@ const table2Order: Order = {
 // orderManager.printOrders();
 
 orderManager.addOrder(table1Order);
+
+const kitchenNotification = sendNotification('kitchen', {
+  orderId: table1Order.id,
+  items: table1Order.items,
+  priority: 'urgent'
+});
+console.log(kitchenNotification);
+
 orderManager.addOrder(table2Order);
 // orderManager.printOrders();
 
