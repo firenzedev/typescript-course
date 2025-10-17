@@ -1,3 +1,4 @@
+import { create } from "domain";
 import type { Ok } from "./errors/orderErrors.js";
 import { Menu } from "./Menu.js";
 import { Status, type FoodItem, type MenuItem, type Order } from "./models.js";
@@ -26,7 +27,7 @@ const table1Order: Order = {
     { name: "coca", price: 3, type: "Drink" },
   ],
   status: Status.Pending,
-  tableId : createTableId(id)
+  tableId: createTableId(id)
 };
 
 const table2Order: Order = {
@@ -70,3 +71,17 @@ orderManager.cancelOrder(createOrderId(456));
 //   (order456 as Ok).data.items[0]! as FoodItem
 // ).calories!.toFixed(2);
 // console.log(`${name} has ${calories} cal`);
+
+// Esempio 1: Modifica singolo campo (keyof + Indexed Access Type)
+const statusResult = orderManager.modifyOrder(createOrderId(123), "tableId", createTableId(789));
+if (statusResult.success) {
+  console.log(`Table ID aggiornato: ${statusResult.data.tableId}`);
+} else {
+  console.log(`Errore: ${statusResult.error.message}`);
+}
+
+// Esempio 2: Modifica tableId (Type Safety)
+const tableResult = orderManager.modifyOrder(createOrderId(456), "tableId", createTableId(999));
+if (tableResult.success) {
+  console.log(`Table ID aggiornato: ${tableResult.data.tableId}`);
+}

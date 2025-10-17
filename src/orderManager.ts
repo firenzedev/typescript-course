@@ -55,6 +55,30 @@ export class OrderManager {
     };
   }
 
+  modifyOrder<K extends keyof Order>(
+    orderId: OrderId,
+    field: K,
+    value: Order[K]
+  ): Result<Order, OrderNotFound> {
+    const orderResult = this.getOrder(orderId);
+
+    if (!orderResult.success) {
+      return orderResult; // Ritorna l'errore OrderNotFound
+    }
+
+    // Indexed access type: Order[K] garantisce che il valore sia del tipo corretto
+    const updatedOrder = { ...orderResult.data, [field]: value };
+
+    // Sostituisce l'ordine nell'array
+    const orderIndex = this.orders.findIndex((order) => order.id === orderId);
+    this.orders[orderIndex] = updatedOrder;
+
+    return {
+      success: true,
+      data: updatedOrder,
+    };
+  }
+
   printOrders() {
     const printed = this.orders
       .map((order) => new Printer(order).print())
