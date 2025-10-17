@@ -1,7 +1,10 @@
-export type OrderId = number;
+type Brand<K, T> = K & { __brand: T };
 
-const ITEM_TYPES = ['Food', 'Drink'] as const;
-type ItemType = typeof ITEM_TYPES[number];
+export type OrderId = Brand<number, "OrderId">;
+export type TableId = Brand<number, "TableId">;
+
+const ITEM_TYPES = ["Food", "Drink"] as const;
+type ItemType = (typeof ITEM_TYPES)[number];
 
 interface Item {
   name: string;
@@ -21,16 +24,17 @@ interface DrinkItem extends SpecialItem {
   alcoholic?: boolean;
 }
 
-export type MenuItem = FoodItem | DrinkItem
+export type MenuItem = FoodItem | DrinkItem;
 
 export interface Order {
   id: OrderId;
   items: MenuItem[];
   status: Status;
+  tableId: TableId;
 }
 
-const STATUS_FLOW = ['Pending', 'Preparing', 'Ready', 'Served'] as const;
-export type FlowStatus = typeof STATUS_FLOW[number];
+const STATUS_FLOW = ["Pending", "Preparing", "Ready", "Served"] as const;
+export type FlowStatus = (typeof STATUS_FLOW)[number];
 
 export enum Status {
   Pending = "Pending",

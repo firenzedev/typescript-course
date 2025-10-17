@@ -30,7 +30,8 @@ function assertIsOrder(value: unknown): asserts value is Order {
     value === null ||
     !("id" in value) ||
     !("items" in value) ||
-    !("status" in value)
+    !("status" in value) ||
+    !("tableId" in value)
   ) {
     throw new Error("Not a valid Order");
   }
