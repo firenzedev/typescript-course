@@ -7,6 +7,9 @@ import { createOrderId } from "./utils.js";
 
 export type CreateOrderData = Omit<Order, "id" | "status">;
 
+type ActiveStatus = Exclude<Status, Status.Cancelled>;
+type FinalStatus = Extract<Status, Status.Served | Status.Cancelled>;
+
 export class OrderManager {
   private orders: Order[] = [];
 
@@ -111,5 +114,13 @@ export class OrderManager {
       statusCount[order.status] = (statusCount[order.status] || 0) + 1;
     });
     return statusCount;
+  }
+
+  getActiveOrders(): Order[] {
+    return this.orders.filter((order) => order.status !== Status.Cancelled);
+  }
+
+  isOrderFinalized(status: Status): status is FinalStatus {
+    return status === Status.Served || status === Status.Cancelled;
   }
 }
