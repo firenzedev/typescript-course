@@ -104,4 +104,12 @@ export class OrderManager {
       console.log(`Order with ID ${orderId} not found.`);
     }
   }
+
+  getOrderStatusCount(): Record<string, number> {
+    const statusCount: Record<string, number> = {};
+    this.orders.forEach((order) => {
+      statusCount[order.status] = (statusCount[order.status] || 0) + 1;
+    });
+    return statusCount;
+  }
 }

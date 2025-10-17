@@ -108,3 +108,6 @@ orderManager.printOrder(order1.id);
 // // Emissione eventi type-safe
 // eventSystem.emit('orderCreated', { id: 123, items: [] }); // ✅ Corretto
 // eventSystem.emit('menuUpdated', { newItems: [] }); // ✅ Corretto
+
+
+console.log("Order Status Count:", orderManager.getOrderStatusCount());
