@@ -109,5 +109,15 @@ orderManager.printOrder(order1.id);
 // eventSystem.emit('orderCreated', { id: 123, items: [] }); // ✅ Corretto
 // eventSystem.emit('menuUpdated', { newItems: [] }); // ✅ Corretto
 
+type StatusCountResult = ReturnType<typeof orderManager.getOrderStatusCount>;
 
-console.log("Order Status Count:", orderManager.getOrderStatusCount());
+const statusCount: StatusCountResult = orderManager.getOrderStatusCount();
+
+function logStatusCount(count: StatusCountResult) {
+  console.log("Order Status Count:");
+  for (const [status, num] of Object.entries(count)) {
+    console.log(`- ${status}: ${num}`);
+  }
+}
+
+logStatusCount(statusCount);
