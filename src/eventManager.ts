@@ -1,63 +1,33 @@
 import logger from "logger";
-import type { OrderId } from "./models.js";
 
 const log = logger.createLogger("event.log");
 
-interface OrderCreatedEvent {
-  type: "OrderCreated";
-  orderId: OrderId;
-  timestamp: Date;
-}
+// entità del sistema
+type Entity = "order" | "menu" | "table" | "payment";
 
-interface OrderServedEvent {
-  type: "OrderServed";
-  orderId: OrderId;
-  serverName: string;
-  timestamp: Date;
-}
+type Action = "created" | "updated" | "served" | "cancelled";
 
-interface OrderCancelledEvent {
-  type: "OrderCancelled";
-  orderId: OrderId;
-  reason: string;
-  timestamp: Date;
-}
-
-type OrderEvent = OrderCreatedEvent | OrderServedEvent | OrderCancelledEvent;
+// Template Literal Type: combina entità + azione
+type EventName = `${Entity}${Capitalize<Action>}`;
+// Risultato automatico:
+// "orderCreated" | "orderUpdated" | "orderDeleted" | "orderServed" |
+// "menuCreated" | "menuUpdated" | "menuDeleted" | "menuServed" |
+// "tableCreated" | "tableUpdated" | "tableDeleted" | "tableServed" |
+// "paymentCreated" | "paymentUpdated" | "paymentDeleted" | "paymentServed"
 
 export class EventManager {
-  static orderCreated(orderId: OrderId): OrderCreatedEvent {
-    return {
-      orderId,
-      type: "OrderCreated",
-      timestamp: new Date(),
-    };
-  }
+  private listeners: Map<EventName, Function[]> = new Map();
 
-  static orderServed(orderId: OrderId): OrderServedEvent {
-    return {
-      orderId,
-      timestamp: new Date(),
-      type: "OrderServed",
-      serverName: "system",
-    };
-  }
-
-  emit(event: OrderEvent) {
-    switch (event.type) {
-      case "OrderCreated":
-        log.info(`Order ${event.orderId} created at ${event.timestamp}`);
-        break;
-      case "OrderServed":
-        log.info(`Order ${event.orderId} served by ${event.serverName}`);
-        break;
-      case "OrderCancelled":
-        log.info(`Order ${event.orderId} cancelled: ${event.reason}`);
-        break;
-      default:
-        // Exhaustive check
-        const _exhaustive: never = event;
-        throw new Error(`Unhandled event type: ${_exhaustive}`);
+  register(eventName: EventName, callback: Function) {
+    if (!this.listeners.has(eventName)) {
+      this.listeners.set(eventName, []);
     }
+    this.listeners.get(eventName)!.push(callback);
+  }
+
+  emit(event: EventName, data?: unknown) {
+    const callbacks = this.listeners.get(event) || [];
+    callbacks.forEach((callback) => callback(data));
+    log.info(`Event emitted: ${event}`, data);
   }
 }

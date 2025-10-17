@@ -6,6 +6,7 @@ import { OrderManager } from "./orderManager.js";
 import { Storage } from "./storage.js";
 import { createOrderId, createTableId } from "./utils.js";
 import { sendNotification } from "./notifications.js";
+import { EventManager } from "./eventManager.js";
 
 Menu.print();
 
@@ -94,3 +95,20 @@ const tableResult = orderManager.modifyOrder(createOrderId(456), "tableId", crea
 if (tableResult.success) {
   console.log(`Table ID aggiornato: ${tableResult.data.tableId}`);
 }
+
+
+// Uso pratico:
+const eventSystem = new EventManager();
+
+// Registrazione listener type-safe
+eventSystem.register('orderCreated', (order:any) => {
+  console.log('New order received:', order.id);
+});
+
+eventSystem.register('tableUpdated', (table:any) => {
+  console.log('Table status changed:', table.number);
+});
+
+// Emissione eventi type-safe
+eventSystem.emit('orderCreated', { id: 123, items: [] }); // ✅ Corretto
+eventSystem.emit('menuUpdated', { newItems: [] }); // ✅ Corretto
