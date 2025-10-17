@@ -36,14 +36,14 @@ export class OrderManager {
 
   addOrder(order: Order) {
     this.orders.push(order);
-    this.eventManager.emit(EventManager.orderCreated(order.id));
+    this.eventManager.emit("orderCreated", order);
   }
 
   serveOrder(id: OrderId): Result<undefined, OrderNotFound> {
     const order = this.orders.find((o: Order) => o.id === id);
     if (order) {
       order.status = Status.Served;
-      this.eventManager.emit(EventManager.orderServed(order.id));
+      this.eventManager.emit("orderServed", order);
       return {
         success: true,
         data: undefined,
@@ -84,5 +84,15 @@ export class OrderManager {
       .map((order) => new Printer(order).print())
       .join("\n\n--------------\n");
     console.log(`ORDERS: \n\n${printed}\n`);
+  }
+
+  printOrder(orderId: OrderId) {
+    const orderResult = this.getOrder(orderId);
+    if (orderResult.success) {
+      const printed = new Printer(orderResult.data).print({brief: true});
+      console.log(printed);
+    } else {
+      console.log(`Order with ID ${orderId} not found.`);
+    }
   }
 }

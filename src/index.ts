@@ -8,14 +8,14 @@ import { createOrderId, createTableId } from "./utils.js";
 import { sendNotification } from "./notifications.js";
 import { EventManager } from "./eventManager.js";
 
-Menu.print();
+// Menu.print();
 
 const selection = Menu.get().pizzaMargherita;
 
 const selected = Menu.select("pizzaMargherita");
-console.log("selected item", selected);
+// console.log("selected item", selected);
 
-console.log(Menu.describeItem(selection));
+// console.log(Menu.describeItem(selection));
 
 const orders = Storage.readOrders();
 const orderManager = new OrderManager(orders);
@@ -57,7 +57,7 @@ const kitchenNotification = sendNotification('kitchen', {
   items: table1Order.items,
   priority: 'urgent'
 });
-console.log(kitchenNotification);
+// console.log(kitchenNotification);
 
 orderManager.addOrder(table2Order);
 // orderManager.printOrders();
@@ -65,8 +65,8 @@ orderManager.addOrder(table2Order);
 orderManager.serveOrder(createOrderId(123));
 // orderManager.printOrders();
 
-orderManager.cancelOrder(createOrderId(456));
-// orderManager.printOrders();
+// orderManager.cancelOrder(createOrderId(456));
+orderManager.printOrder(createOrderId(456));
 
 // const result = orderManager.cancelOrder(createOrderId(4565));
 // if (result.success) {
@@ -82,33 +82,33 @@ orderManager.cancelOrder(createOrderId(456));
 // ).calories!.toFixed(2);
 // console.log(`${name} has ${calories} cal`);
 
-// Esempio 1: Modifica singolo campo (keyof + Indexed Access Type)
-const statusResult = orderManager.modifyOrder(createOrderId(123), "tableId", createTableId(789));
-if (statusResult.success) {
-  console.log(`Table ID aggiornato: ${statusResult.data.tableId}`);
-} else {
-  console.log(`Errore: ${statusResult.error.message}`);
-}
+// // Esempio 1: Modifica singolo campo (keyof + Indexed Access Type)
+// const statusResult = orderManager.modifyOrder(createOrderId(123), "tableId", createTableId(789));
+// if (statusResult.success) {
+//   console.log(`Table ID aggiornato: ${statusResult.data.tableId}`);
+// } else {
+//   console.log(`Errore: ${statusResult.error.message}`);
+// }
 
-// Esempio 2: Modifica tableId (Type Safety)
-const tableResult = orderManager.modifyOrder(createOrderId(456), "tableId", createTableId(999));
-if (tableResult.success) {
-  console.log(`Table ID aggiornato: ${tableResult.data.tableId}`);
-}
+// // Esempio 2: Modifica tableId (Type Safety)
+// const tableResult = orderManager.modifyOrder(createOrderId(456), "tableId", createTableId(999));
+// if (tableResult.success) {
+//   console.log(`Table ID aggiornato: ${tableResult.data.tableId}`);
+// }
 
 
-// Uso pratico:
-const eventSystem = new EventManager();
+// // Uso pratico:
+// const eventSystem = new EventManager();
 
-// Registrazione listener type-safe
-eventSystem.register('orderCreated', (order:any) => {
-  console.log('New order received:', order.id);
-});
+// // Registrazione listener type-safe
+// eventSystem.register('orderCreated', (order:any) => {
+//   console.log('New order received:', order.id);
+// });
 
-eventSystem.register('tableUpdated', (table:any) => {
-  console.log('Table status changed:', table.number);
-});
+// eventSystem.register('tableUpdated', (table:any) => {
+//   console.log('Table status changed:', table.number);
+// });
 
-// Emissione eventi type-safe
-eventSystem.emit('orderCreated', { id: 123, items: [] }); // ✅ Corretto
-eventSystem.emit('menuUpdated', { newItems: [] }); // ✅ Corretto
+// // Emissione eventi type-safe
+// eventSystem.emit('orderCreated', { id: 123, items: [] }); // ✅ Corretto
+// eventSystem.emit('menuUpdated', { newItems: [] }); // ✅ Corretto

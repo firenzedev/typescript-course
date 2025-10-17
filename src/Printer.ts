@@ -1,13 +1,20 @@
 import type { MenuItem, Order } from "./models.js";
 
+type PrintOptions = {
+  brief: boolean;
+};
+
 export class Printer {
   private order;
   constructor(order: Order) {
     this.order = order;
   }
 
-  print(): String {
+  print(options: Partial<PrintOptions> = {}): String {
     const order = this.order;
+    if (options.brief) {
+      return this.printBrief(order);
+    }
 
     const items = `${order.items
       .map((item) => this.printDetails(item))
@@ -36,6 +43,10 @@ Total: ${this.calculateTotal(order)}
       : "";
 
     return `${description} ->  ${item.price}$ ${specialInstruction}`;
+  }
+
+  private printBrief(brief: Pick<Order, "id" | "status" | "tableId">) {
+    return `Order ${brief.id} | Status: ${brief.status} | Table: ${brief.tableId}`;
   }
 
   private isFood(item: MenuItem) {
