@@ -1,9 +1,8 @@
 import logger from "logger";
+import type { Entity } from "./models.js";
 
 const log = logger.createLogger("event.log");
 
-// entità del sistema
-type Entity = "order" | "menu" | "table" | "payment";
 
 type Action = "created" | "updated" | "served" | "cancelled";
 

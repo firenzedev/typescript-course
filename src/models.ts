@@ -41,3 +41,6 @@ export enum Status {
   Served = "served",
   Cancelled = "Cancelled",
 }
+
+// entità del sistema
+export type Entity = "order" | "menu" | "table" | "payment";
